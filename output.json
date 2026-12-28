@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-12-28T12:49:19+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "totals": {
+    "domains": 3,
+    "ok": 3,
+    "partial": 0,
+    "failed": 0,
+    "tokens_used": 20460,
+    "estimated_cost_usd": 0.004653,
+    "html_chars_crawled": 11485671,
+    "clean_chars_extracted": 66055,
+    "context_compression_ratio": 0.0058
+  },
+  "results": [
+    {
+      "domain": "postman.com",
+      "status": "ok",
+      "company": {
+        "company_name": "Postman",
+        "company_overview": "Postman is an API platform for building and using APIs. It simplifies each step of the API lifecycle and streamlines collaboration so developers can create better APIs faster.",
+        "target_audience": "Developers and engineering teams building, testing, and managing APIs",
+        "contact_emails": [
+          "help@postman.com",
+          "info-jp@postman.com",
+          "info@postman.com"
+        ],
+        "leadership": [
+          {
+            "name": "Abhinav Asthana",
+            "role": "CEO and Co-founder",
+            "linkedin_url": "https://www.linkedin.com/in/abhinavasthana"
+          },
+          {
+            "name": "Ankit Sobti",
+            "role": "Co-founder",
+            "linkedin_url": "https://www.linkedin.com/in/ankit-sobti"
+          },
+          {
+            "name": "Abhijit Kane",
+            "role": "Co-founder",
+            "linkedin_url": "https://in.linkedin.com/in/abhijitkane"
+          }
+        ],
+        "confidence_score": 0.93,
+        "confidence_reason": "Key details are explicitly present on the pages, though LinkedIn URLs are not available."
+      },
+      "pages": [
+        {
+          "url": "https://postman.com",
+          "final_url": "https://www.postman.com/",
+          "status_code": 200,
+          "title": "API engineering for your agents",
+          "html_chars": 1340061,
+          "clean_chars": 3713,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://postman.com/company/contact-us",
+          "final_url": "https://www.postman.com/company/contact-us/",
+          "status_code": 200,
+          "title": "Contact Us | Postman",
+          "html_chars": 315224,
+          "clean_chars": 944,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://postman.com/company/contact-sales",
+          "final_url": "https://www.postman.com/company/contact-sales/",
+          "status_code": 200,
+          "title": "Contact Our Sales Team & Get Started | Postman",
+          "html_chars": 328232,
+          "clean_chars": 498,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://postman.com/company/about-postman",
+          "final_url": "https://www.postman.com/company/about-postman/",
+          "status_code": 200,
+          "title": "About Postman",
+          "html_chars": 336788,
+          "clean_chars": 3640,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://postman.com/pricing",
+          "final_url": "https://www.postman.com/pricing/",
+          "status_code": 200,
+          "title": "Plans & Pricing | Postman API Platform",
+          "html_chars": 1212584,
+          "clean_chars": 14085,
+          "blocked": false,
+          "error": null
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "steps": [
+        "headless chromium: crawl starting at https://postman.com",
+        "homepage /: 200, 3713 clean chars from 1340061 raw html chars (playwright)",
+        "subpage /company/contact-us: 200, 944 clean chars from 315224 raw html chars (playwright)",
+        "dynamic discovery: +1 candidate link(s) from /company/contact-us",
+        "subpage /company/contact-sales: 200, 498 clean chars from 328232 raw html chars (playwright)",
+        "dynamic discovery: +1 candidate link(s) from /company/contact-sales",
+        "subpage /company/about-postman: 200, 3640 clean chars from 336788 raw html chars (playwright)",
+        "dynamic discovery: +1 candidate link(s) from /company/about-postman",
+        "subpage /pricing: 200, 14085 clean chars from 1212584 raw html chars (playwright)",
+        "dynamic discovery: +2 candidate link(s) from /pricing",
+        "llm extraction via groq/openai/gpt-oss-120b on 13595 cleaned chars (~3398 tokens est.)",
+        "llm extraction ok: 4334 prompt + 567 completion tokens (~$0.001075)",
+        "agent planner -> search_linkedin({'name': 'Abhinav Asthana'})",
+        "tool search_linkedin(Abhinav Asthana) -> https://www.linkedin.com/in/abhinavasthana",
+        "agent planner -> search_linkedin({'name': 'Ankit Sobti'})",
+        "tool search_linkedin(Ankit Sobti) -> https://www.linkedin.com/in/ankit-sobti",
+        "agent planner -> search_linkedin({'name': 'Abhijit Kane'})",
+        "tool search_linkedin(Abhijit Kane) -> https://in.linkedin.com/in/abhijitkane"
+      ],
+      "tokens_used": 7310,
+      "estimated_cost_usd": 0.001599,
+      "duration_seconds": 69.59
+    },
+    {
+      "domain": "supabase.com",
+      "status": "ok",
+      "company": {
+        "company_name": "Supabase",
+        "company_overview": "Supabase provides an open-source backend platform that offers a Postgres database, authentication, real-time APIs, storage, edge functions, and vector embeddings for developers to build applications quickly. It enables developers to start projects in a weekend and scale to millions of users with predictable pricing and open-source tooling.",
+        "target_audience": "Developers and product teams building web, mobile, or AI applications who need a scalable, open-source backend solution.",
+        "contact_emails": [
+          "abuse@supabase.com",
+          "help-events@supabase.com",
+          "legal@supabase.com",
+          "privacy@supabase.com",
+          "security@supabase.com"
+        ],
+        "leadership": [
+          {
+            "name": "Jakob Steinn",
+            "role": "Co-founder & Tech Lead",
+            "linkedin_url": "https://dk.linkedin.com/in/jakobsteinn"
+          },
+          {
+            "name": "Tracy Lane",
+            "role": "General Counsel",
+            "linkedin_url": "https://www.linkedin.com/in/tracy-lane-5baa7023"
+          }
+        ],
+        "confidence_score": 0.85,
+        "confidence_reason": "Key information is directly extracted, though leadership details may be incomplete."
+      },
+      "pages": [
+        {
+          "url": "https://supabase.com",
+          "final_url": "https://supabase.com/",
+          "status_code": 200,
+          "title": "Supabase | The Postgres Development Platform",
+          "html_chars": 1126494,
+          "clean_chars": 3279,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/contact-us",
+          "final_url": "https://supabase.com/contact-us",
+          "status_code": 200,
+          "title": "Contact Us | Supabase",
+          "html_chars": 113277,
+          "clean_chars": 1520,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/company",
+          "final_url": "https://supabase.com/company",
+          "status_code": 200,
+          "title": "One of the world's fastest-growing open source communities | Supabase",
+          "html_chars": 227806,
+          "clean_chars": 1510,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/contact/sales",
+          "final_url": "https://supabase.com/contact/sales",
+          "status_code": 200,
+          "title": "Contact Sales & Request a Demo | Supabase",
+          "html_chars": 136653,
+          "clean_chars": 359,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/pricing",
+          "final_url": "https://supabase.com/pricing",
+          "status_code": 200,
+          "title": "Pricing & Fees | Supabase",
+          "html_chars": 436251,
+          "clean_chars": 19475,
+          "blocked": false,
+          "error": null
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "steps": [
+        "headless chromium: crawl starting at https://supabase.com",
+        "homepage /: 200, 3279 clean chars from 1126494 raw html chars (playwright)",
+        "subpage /contact-us: 200, 1520 clean chars from 113277 raw html chars (playwright)",
+        "subpage /company: 200, 1510 clean chars from 227806 raw html chars (playwright)",
+        "subpage /contact/sales: 200, 359 clean chars from 136653 raw html chars (playwright)",
+        "subpage /pricing: 200, 19475 clean chars from 436251 raw html chars (playwright)",
+        "dynamic discovery: +1 candidate link(s) from /pricing",
+        "llm extraction via groq/openai/gpt-oss-120b on 11468 cleaned chars (~2867 tokens est.)",
+        "llm extraction ok: 3947 prompt + 735 completion tokens (~$0.001143)",
+        "agent planner -> search_linkedin({'name': 'Jakob Steinn'})",
+        "tool search_linkedin(Jakob Steinn) -> https://dk.linkedin.com/in/jakobsteinn",
+        "agent planner -> search_linkedin({'name': 'Tracy Lane'})",
+        "tool search_linkedin(Tracy Lane) -> https://www.linkedin.com/in/tracy-lane-5baa7023"
+      ],
+      "tokens_used": 6281,
+      "estimated_cost_usd": 0.001484,
+      "duration_seconds": 41.88
+    },
+    {
+      "domain": "vapi.ai",
+      "status": "ok",
+      "company": {
+        "company_name": "Vapi",
+        "company_overview": "Vapi provides a unified platform for building, testing, and deploying voice AI agents with orchestration, real-time monitoring, and enterprise-grade configurability. It handles infrastructure, compliance, and scalability so enterprises can launch voice agents quickly and at scale.",
+        "target_audience": "Enterprises and development teams building voice AI agents, such as product and engineering groups that need scalable, compliant telephony and voice automation solutions.",
+        "contact_emails": [],
+        "leadership": [
+          {
+            "name": "Jason Mitura",
+            "role": "VP of Software Development",
+            "linkedin_url": "https://www.linkedin.com/in/jasonmitura"
+          }
+        ],
+        "confidence_score": 0.7,
+        "confidence_reason": "Key details are present, but some fields like target audience and contact emails are inferred or absent."
+      },
+      "pages": [
+        {
+          "url": "https://vapi.ai",
+          "final_url": "https://vapi.ai/",
+          "status_code": 200,
+          "title": "Vapi - Build Advanced Voice AI Agents",
+          "html_chars": 4586896,
+          "clean_chars": 2282,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/sales",
+          "final_url": "https://vapi.ai/sales",
+          "status_code": 200,
+          "title": "Contact Sales - VAPI",
+          "html_chars": 326992,
+          "clean_chars": 780,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/pricing",
+          "final_url": "https://vapi.ai/pricing",
+          "status_code": 200,
+          "title": "Vapi - Build Advanced Voice AI Agents",
+          "html_chars": 291672,
+          "clean_chars": 4111,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/customers",
+          "final_url": "https://vapi.ai/customers",
+          "status_code": 200,
+          "title": "Vapi Customers",
+          "html_chars": 267403,
+          "clean_chars": 2064,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/customers/unity-ai",
+          "final_url": "https://vapi.ai/customers/unity-ai",
+          "status_code": 200,
+          "title": "Vapi Customers | UnityAI - Vapi",
+          "html_chars": 223378,
+          "clean_chars": 5308,
+          "blocked": false,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/customers/amazon-ring",
+          "final_url": "https://vapi.ai/customers/amazon-ring",
+          "status_code": 200,
+          "title": "Vapi Customers | Amazon Ring - Vapi",
+          "html_chars": 215960,
+          "clean_chars": 2487,
+          "blocked": false,
+          "error": null
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "steps": [
+        "headless chromium: crawl starting at https://vapi.ai",
+        "homepage /: 200, 2282 clean chars from 4586896 raw html chars (playwright)",
+        "subpage /sales: 200, 780 clean chars from 326992 raw html chars (playwright)",
+        "subpage /pricing: 200, 4111 clean chars from 291672 raw html chars (playwright)",
+        "subpage /customers: 200, 2064 clean chars from 267403 raw html chars (playwright)",
+        "dynamic discovery: +10 candidate link(s) from /customers",
+        "subpage /customers/unity-ai: 200, 5308 clean chars from 223378 raw html chars (playwright)",
+        "llm extraction via groq/openai/gpt-oss-120b on 14037 cleaned chars (~3509 tokens est.)",
+        "llm extraction ok: 4107 prompt + 608 completion tokens (~$0.001072)",
+        "agent planner -> search_linkedin({'name': 'Jason Mitura'})",
+        "tool search_linkedin(Jason Mitura) -> https://www.linkedin.com/in/jasonmitura",
+        "agent planner -> crawl_url({'url': 'https://vapi.ai/customers/amazon-ring'})",
+        "tool crawl_url(https://vapi.ai/customers/amazon-ring) -> 2487 clean chars from 215960 raw html chars (playwright)",
+        "agent planner -> finish({})",
+        "agent loop: finish",
+        "extra page(s) added no new evidence; skipped re-extraction (token saving)"
+      ],
+      "tokens_used": 6869,
+      "estimated_cost_usd": 0.00157,
+      "duration_seconds": 37.29
+    }
+  ]
+}
