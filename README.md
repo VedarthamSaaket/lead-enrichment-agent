@@ -262,7 +262,6 @@ Latest results:
 - [x] GitHub-ready modular repo with `pyproject.toml`, `requirements.txt`, `.env.example`, README
 - [x] Sample `output.json` and `output.csv` for the 3 target domains
 - [x] Dedicated QA/QC report (`QA_REPORT.md`) + quality audit (`reports/quality_audit.{md,json}`)
-- [ ] Loom recording (2–3 min) — outline below
 - [x] Answer to the Project Delivery / TPM question (below)
 
 ### Screening question — explicit confirmation
@@ -279,21 +278,6 @@ scoring rubric and a QA/QC report are included in `QA_REPORT.md`.
 
 Submission email: `support@softwarebrio.com`, subject `[AI Intern Submission] - <Your Full Name>`,
 including your LinkedIn profile URL and the answer above.
-
-### Loom walkthrough outline (≈2.5 min)
-
-1. **0:00–0:20** — Goal + repo tree (`src/lead_enrichment`, `tests`, `reports`, `output.json`).
-2. **0:20–0:50** — Show `.env.example`, installed venv; **run**
-   `lead-enrichment postman.com supabase.com vapi.ai --output output.json --csv output.csv`
-   (or show a fast `--max-pages 3 --no-search` run) and the summary line with tokens/cost/compression.
-3. **0:50–1:20** — Walk through `output.json`: overview, ICP, emails, leadership with LinkedIn
-   URLs, confidence, `steps` trace (planner `search_linkedin`, `crawl_url`, `finish`).
-4. **1:20–1:50** — Code: `crawler.py`/`fetcher.py` (Chromium + BFS + HTTP fallback),
-   `extractor.py` (markdown/token budget), `llm.py` (strict schema + repair + cost),
-   `planner.py` (bounded tool loop).
-5. **1:50–2:20** — Resilience: `pytest -q` output (83 passing), mention the local 404/403/timeout
-   tests and 97.5% coverage; show `reports/quality_audit.md` (95.1/100).
-6. **2:20–2:30** — Close: TPM/QA emphasis (`QA_REPORT.md`) and your 50% coordination confirmation.
 
 ---
 
