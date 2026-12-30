@@ -221,6 +221,16 @@ def test_http_console_serves_assets_and_sample(live_server: Any) -> None:
     assert status == 404
 
 
+def test_web_assets_disable_clipboard(live_server: Any) -> None:
+    status, _headers, script = _api_call(live_server, "/static/app.js")
+    assert status == 200
+    for token in (b"copy", b"paste", b"cut", b"contextmenu", b"selectstart", b"disableClipboard"):
+        assert token in script
+    status, _headers, styles = _api_call(live_server, "/static/styles.css")
+    assert status == 200
+    assert b"user-select: none" in styles
+
+
 def test_http_job_lifecycle_and_downloads(live_server: Any) -> None:
     payload = {"domains": "postman.com, https://www.supabase.com/pricing", "max_pages": 2}
     status, _headers, body = _api_call(live_server, "/api/jobs", "POST", payload)

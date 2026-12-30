@@ -584,6 +584,25 @@ async function runEnrichment() {
   }
 }
 
+/* ---------- clipboard lockdown ---------- */
+
+const BLOCKED_CLIPBOARD_EVENTS = ["copy", "cut", "paste", "contextmenu", "selectstart", "dragstart"];
+
+function disableClipboard() {
+  BLOCKED_CLIPBOARD_EVENTS.forEach((name) => {
+    document.addEventListener(name, (event) => event.preventDefault(), true);
+  });
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (!(event.metaKey || event.ctrlKey)) return;
+      const key = String(event.key || "").toLowerCase();
+      if (["c", "x", "v", "a"].includes(key)) event.preventDefault();
+    },
+    true
+  );
+}
+
 /* ---------- init ---------- */
 
 function renderSample(payload) {
@@ -595,6 +614,7 @@ function renderSample(payload) {
 }
 
 async function init() {
+  disableClipboard();
   $("#runBtn").addEventListener("click", runEnrichment);
   $("#domainsInput").addEventListener("input", syncChips);
   document.querySelectorAll(".chip").forEach((chip) => {

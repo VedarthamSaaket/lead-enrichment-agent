@@ -69,7 +69,7 @@ domains (CLI args / --domains-file)
 | `src/lead_enrichment/config.py` | Env/CLI settings, provider defaults | 115 |
 | `src/lead_enrichment/web.py` | Local stdlib web console: job API, live trace polling, JSON/CSV downloads | 414 |
 | `src/lead_enrichment/webui/` | Frontend assets: `index.html`, `styles.css`, `app.js` (vanilla JS, no build step) | 1,642 |
-| `tests/` (9 files) | 95 unit / resilience / integration / web tests | 2,297 |
+| `tests/` (9 files) | 96 unit / resilience / integration / web tests | 2,307 |
 | `scripts/quality_audit.py` | Per-function, per-file and project quality scoring (100-point rubric) | 325 |
 | `output.json` / `output.csv` | Sample output for the 3 target domains | — |
 | `reports/quality_audit.md` | Latest function/file/project quality report | — |
@@ -137,7 +137,8 @@ lead-enrichment-web --port 8000 --open    # or: python -m lead_enrichment.web --
 A dependency-free local console (Python stdlib `ThreadingHTTPServer` + vanilla JS) for the same
 pipeline: enter domains, pick max pages / LinkedIn search, watch the agent trace stream live
 (forwarded step-by-step through the agent's optional `on_step` listener), then inspect and
-download JSON + CSV results. `output.json` is preloaded as sample output.
+download JSON + CSV results. `output.json` is preloaded as sample output. Text selection,
+copy/paste, drag and the context menu are disabled across the page.
 API: `GET /api/meta`, `GET /api/sample`, `POST /api/jobs`, `GET /api/jobs/<id>` (+ `/json`, `/csv`).
 
 ---
@@ -263,7 +264,7 @@ python scripts/quality_audit.py
 
 Latest results:
 
-- **95 tests passing** (unit, resilience, local HTTP server integration, LLM/search fakes, web console).
+- **96 tests passing** (unit, resilience, local HTTP server integration, LLM/search fakes, web console).
 - **96.1% line coverage** across `src/lead_enrichment`.
 - **0 ruff lint findings**, **0 vulture dead-code findings**.
 - **Project quality score 91.4/100** (160 functions avg 94.7; 14 files avg 90.4).

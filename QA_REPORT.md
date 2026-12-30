@@ -328,9 +328,9 @@ lead-enrichment postman.com supabase.com vapi.ai --output output.json --csv outp
 
 Added a dependency-free web console (`src/lead_enrichment/web.py`, `src/lead_enrichment/webui/`)
 with a job API, live trace streaming (optional `on_step` listener in the agent/crawler) and
-JSON/CSV downloads, plus 12 new tests (`tests/test_web.py` and a live-step crawler check).
+JSON/CSV downloads (plus copy/paste, selection and context-menu lockdown), adding 13 new tests.
 
-- Tests: **95 / 95 passing** (9 files, 0 skipped)
+- Tests: **96 / 96 passing** (9 files, 0 skipped)
 - Line coverage: **96.1%** (1,581 / 1,646 statements)
 - Lint / dead code: **0 / 0**
 - Quality audit: **91.4 / 100** — 160 functions avg **94.7**, 14 files avg **90.4**
