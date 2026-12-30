@@ -321,3 +321,16 @@ python scripts/quality_audit.py
 # live sample output
 lead-enrichment postman.com supabase.com vapi.ai --output output.json --csv output.csv
 ```
+
+---
+
+## 13. Addendum — 2026-12-30: local web console
+
+Added a dependency-free web console (`src/lead_enrichment/web.py`, `src/lead_enrichment/webui/`)
+with a job API, live trace streaming (optional `on_step` listener in the agent/crawler) and
+JSON/CSV downloads, plus 12 new tests (`tests/test_web.py` and a live-step crawler check).
+
+- Tests: **95 / 95 passing** (9 files, 0 skipped)
+- Line coverage: **96.1%** (1,581 / 1,646 statements)
+- Lint / dead code: **0 / 0**
+- Quality audit: **91.4 / 100** — 160 functions avg **94.7**, 14 files avg **90.4**

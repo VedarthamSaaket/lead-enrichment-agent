@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urlparse
@@ -59,6 +60,21 @@ PLANNER_TOOLS: list[dict[str, Any]] = [
 
 ALLOWED_TOOLS = {"search_linkedin", "crawl_url", "finish"}
 LOW_CONFIDENCE_THRESHOLD = 0.65
+
+
+class StepLog(list[str]):
+    """Trace-step list that forwards every appended step to an optional listener."""
+
+    def __init__(
+        self, on_step: Callable[[str], None] | None = None, initial: Iterable[str] = ()
+    ) -> None:
+        super().__init__(initial)
+        self._on_step = on_step
+
+    def append(self, step: str) -> None:
+        super().append(step)
+        if self._on_step is not None:
+            self._on_step(step)
 
 
 @dataclass

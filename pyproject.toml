@@ -19,6 +19,7 @@ dependencies = [
 
 [project.scripts]
 lead-enrichment = "lead_enrichment.cli:main"
+lead-enrichment-web = "lead_enrichment.web:main"
 
 [project.optional-dependencies]
 dev = [
@@ -30,6 +31,9 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+lead_enrichment = ["webui/*"]
 
 [tool.ruff]
 line-length = 110

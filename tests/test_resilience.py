@@ -114,6 +114,21 @@ def test_crawl_survives_unreachable_domain() -> None:
     assert pages[0].error is not None
 
 
+def test_crawl_forwards_live_steps(local_site_url: str) -> None:
+    seen: list[str] = []
+
+    async def scenario() -> None:
+        crawler = Crawler(_http_settings())
+        try:
+            await crawler.crawl_site(local_site_url, on_step=seen.append)
+        finally:
+            await crawler.close()
+
+    asyncio.run(scenario())
+    assert any(step.startswith("homepage /:") for step in seen)
+    assert any(step.startswith("subpage /about") for step in seen)
+
+
 class _ExplodingCrawler:
     async def __aenter__(self) -> _ExplodingCrawler:
         return self

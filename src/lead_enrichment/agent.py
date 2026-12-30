@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import time
+from collections.abc import Callable
 from typing import Literal
 
 from .config import Settings
@@ -13,7 +14,7 @@ from .extractor import normalize_text
 from .fetcher import PageContent
 from .llm import LLMClient
 from .models import CompanyIntel, DomainReport, PageSummary, TeamMember
-from .planner import EnrichmentState, PlannerLoop
+from .planner import EnrichmentState, PlannerLoop, StepLog
 from .prompts import SYSTEM_PROMPT, build_extraction_prompt
 from .search import SearchClient
 from .signals import dedupe_emails, merge_emails, valid_linkedin
@@ -29,6 +30,7 @@ class LeadEnrichmentAgent:
         settings: Settings,
         llm: LLMClient | None = None,
         search: SearchClient | None = None,
+        on_step: Callable[[str], None] | None = None,
     ) -> None:
         """Create the LLM client, optional search client and crawler."""
         self.settings = settings
@@ -37,6 +39,7 @@ class LeadEnrichmentAgent:
             SearchClient() if settings.enable_search else None
         )
         self.crawler = Crawler(settings)
+        self.on_step = on_step
 
     async def run(self, domains: list[str]) -> list[DomainReport]:
         """Enrich every domain sequentially, isolating failures per domain."""
@@ -74,6 +77,8 @@ class LeadEnrichmentAgent:
             return self._failed(domain, "empty domain input")
         state = EnrichmentState(domain=domain, started=time.monotonic())
         state.pages, raw_warnings, state.steps = await self._crawl(domain)
+        if self.on_step is not None and not isinstance(state.steps, StepLog):
+            state.steps = StepLog(self.on_step, state.steps)
         state.warnings, state.errors = self._split_warnings(raw_warnings)
         for note in state.warnings:
             state.steps.append(f"note: {note}")
@@ -113,6 +118,8 @@ class LeadEnrichmentAgent:
 
     async def _crawl(self, domain: str) -> tuple[list[PageContent], list[str], list[str]]:
         try:
+            if self.on_step is not None:
+                return await self.crawler.crawl_site(domain, on_step=self.on_step)
             return await self.crawler.crawl_site(domain)
         except Exception as exc:  # pragma: no cover - crawl_site is defensive
             return [], [f"crawler crashed: {type(exc).__name__}: {str(exc)[:200]}"], []

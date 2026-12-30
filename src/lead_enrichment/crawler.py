@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import contextlib
 import time
+from collections.abc import Callable
 from urllib.parse import urlparse
 
 from .config import Settings
 from .extractor import normalize_domain_to_url, rank_subpages
 from .fetcher import PageContent, PageFetcher, url_key
+from .planner import StepLog
 
 PROBE_PATHS = ("/about", "/contact")
 
@@ -37,13 +39,15 @@ class Crawler:
         """Close the underlying fetcher (browser + HTTP client)."""
         await self.fetcher.close()
 
-    async def crawl_site(self, domain: str) -> tuple[list[PageContent], list[str], list[str]]:
+    async def crawl_site(
+        self, domain: str, on_step: Callable[[str], None] | None = None
+    ) -> tuple[list[PageContent], list[str], list[str]]:
         """Crawl the homepage plus dynamically discovered relevant subpages.
 
         Returns (pages, warnings, steps). One failing page never aborts the crawl.
         """
         warnings: list[str] = []
-        steps: list[str] = []
+        steps = StepLog(on_step)
         start_url = normalize_domain_to_url(domain)
         self.last_candidates = []
         pages: list[PageContent] = []

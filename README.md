@@ -23,6 +23,7 @@ The sample run in this repo (`output.json` / `output.csv`) was generated against
 | **Bonus — search integration** | `search_linkedin` tool: Tavily or SerpAPI when API keys are set, otherwise a headless-browser Google search (types query into google.com, resolves Google redirect links to final URLs). Conservative name + company matching. |
 | **Bonus — agentic loop** | Custom multi-step tool-calling loop (`PlannerLoop`): LLM planner chooses `search_linkedin` / `crawl_url` / `finish` from detected gaps, with deterministic fallback, action caps, candidate pruning, and evidence-gated re-extraction. |
 | **Bonus — cost tracking** | Per-call token usage from the API response, price table per model, per-domain and totals in `output.json`, printed in the CLI summary. |
+| **Bonus — web console** | Local dependency-free UI (`lead-enrichment-web`): domain input, live trace streaming via the agent's `on_step` listener, result cards, JSON/CSV downloads; sample `output.json` preloaded. |
 
 ---
 
@@ -66,7 +67,9 @@ domains (CLI args / --domains-file)
 | `src/lead_enrichment/prompts.py` | Extraction and planner prompt templates | 124 |
 | `src/lead_enrichment/models.py` | Pydantic schemas (`CompanyIntel`, `DomainReport`, …) | 70 |
 | `src/lead_enrichment/config.py` | Env/CLI settings, provider defaults | 115 |
-| `tests/` (8 files) | 83 unit / resilience / integration tests | 1,966 |
+| `src/lead_enrichment/web.py` | Local stdlib web console: job API, live trace polling, JSON/CSV downloads | 414 |
+| `src/lead_enrichment/webui/` | Frontend assets: `index.html`, `styles.css`, `app.js` (vanilla JS, no build step) | 1,642 |
+| `tests/` (9 files) | 95 unit / resilience / integration / web tests | 2,297 |
 | `scripts/quality_audit.py` | Per-function, per-file and project quality scoring (100-point rubric) | 325 |
 | `output.json` / `output.csv` | Sample output for the 3 target domains | — |
 | `reports/quality_audit.md` | Latest function/file/project quality report | — |
@@ -124,6 +127,18 @@ lead-enrichment --domains-file domains.txt --no-search --quiet --max-pages 3
 | `--output`, `--csv` | Output paths (default `output.json`; CSV optional) |
 | `--domains-file` | Newline-separated domain list |
 | `--quiet` | Suppress progress output |
+
+### Web console
+
+```bash
+lead-enrichment-web --port 8000 --open    # or: python -m lead_enrichment.web --port 8000
+```
+
+A dependency-free local console (Python stdlib `ThreadingHTTPServer` + vanilla JS) for the same
+pipeline: enter domains, pick max pages / LinkedIn search, watch the agent trace stream live
+(forwarded step-by-step through the agent's optional `on_step` listener), then inspect and
+download JSON + CSV results. `output.json` is preloaded as sample output.
+API: `GET /api/meta`, `GET /api/sample`, `POST /api/jobs`, `GET /api/jobs/<id>` (+ `/json`, `/csv`).
 
 ---
 
@@ -248,10 +263,10 @@ python scripts/quality_audit.py
 
 Latest results:
 
-- **83 tests passing** (unit, resilience, local HTTP server integration, LLM/search fakes).
-- **97.5% line coverage** across `src/lead_enrichment`.
+- **95 tests passing** (unit, resilience, local HTTP server integration, LLM/search fakes, web console).
+- **96.1% line coverage** across `src/lead_enrichment`.
 - **0 ruff lint findings**, **0 vulture dead-code findings**.
-- **Project quality score 95.1/100** (136 functions avg 94.7; 13 files avg 91.1).
+- **Project quality score 91.4/100** (160 functions avg 94.7; 14 files avg 90.4).
   Details: [`reports/quality_audit.md`](reports/quality_audit.md) · full QA/QC narrative:
   [`QA_REPORT.md`](QA_REPORT.md).
 
@@ -262,6 +277,7 @@ Latest results:
 - [x] GitHub-ready modular repo with `pyproject.toml`, `requirements.txt`, `.env.example`, README
 - [x] Sample `output.json` and `output.csv` for the 3 target domains
 - [x] Dedicated QA/QC report (`QA_REPORT.md`) + quality audit (`reports/quality_audit.{md,json}`)
+- [x] Local web console (`lead-enrichment-web`) with live agent trace, results cards, JSON/CSV downloads
 - [x] Answer to the Project Delivery / TPM question (below)
 
 ### Screening question — explicit confirmation

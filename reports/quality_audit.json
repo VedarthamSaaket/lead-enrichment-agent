@@ -1,6 +1,17 @@
 {
   "functions": [
     {
+      "file": "src/lead_enrichment/agent.py",
+      "name": "enrich",
+      "lines": 29,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 9,
+      "has_docstring": true,
+      "score": 80
+    },
+    {
       "file": "src/lead_enrichment/planner.py",
       "name": "run",
       "lines": 30,
@@ -30,6 +41,17 @@
       "typed_params": 4,
       "has_return_type": true,
       "branch_points": 11,
+      "has_docstring": true,
+      "score": 80
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_serve_job",
+      "lines": 38,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 10,
       "has_docstring": true,
       "score": 80
     },
@@ -102,11 +124,11 @@
     {
       "file": "src/lead_enrichment/agent.py",
       "name": "_crawl",
-      "lines": 5,
+      "lines": 7,
       "params": 1,
       "typed_params": 1,
       "has_return_type": true,
-      "branch_points": 2,
+      "branch_points": 3,
       "has_docstring": false,
       "score": 85
     },
@@ -354,6 +376,28 @@
     },
     {
       "file": "src/lead_enrichment/planner.py",
+      "name": "__init__",
+      "lines": 5,
+      "params": 2,
+      "typed_params": 2,
+      "has_return_type": true,
+      "branch_points": 0,
+      "has_docstring": false,
+      "score": 85
+    },
+    {
+      "file": "src/lead_enrichment/planner.py",
+      "name": "append",
+      "lines": 4,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": false,
+      "score": 85
+    },
+    {
+      "file": "src/lead_enrichment/planner.py",
       "name": "_tried_keys",
       "lines": 4,
       "params": 1,
@@ -397,15 +441,48 @@
       "score": 85
     },
     {
-      "file": "src/lead_enrichment/agent.py",
-      "name": "enrich",
-      "lines": 27,
+      "file": "src/lead_enrichment/web.py",
+      "name": "parse_domains",
+      "lines": 24,
       "params": 1,
       "typed_params": 1,
       "has_return_type": true,
-      "branch_points": 7,
+      "branch_points": 10,
       "has_docstring": true,
-      "score": 88
+      "score": 85
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_serve_static",
+      "lines": 6,
+      "params": 2,
+      "typed_params": 2,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": false,
+      "score": 85
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_serve_sample_json",
+      "lines": 5,
+      "params": 0,
+      "typed_params": 0,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": false,
+      "score": 85
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_serve_sample_csv",
+      "lines": 7,
+      "params": 0,
+      "typed_params": 0,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": false,
+      "score": 85
     },
     {
       "file": "src/lead_enrichment/cli.py",
@@ -421,9 +498,9 @@
     {
       "file": "src/lead_enrichment/crawler.py",
       "name": "crawl_site",
-      "lines": 32,
-      "params": 1,
-      "typed_params": 1,
+      "lines": 34,
+      "params": 2,
+      "typed_params": 2,
       "has_return_type": true,
       "branch_points": 7,
       "has_docstring": true,
@@ -457,6 +534,17 @@
       "lines": 31,
       "params": 4,
       "typed_params": 4,
+      "has_return_type": true,
+      "branch_points": 8,
+      "has_docstring": true,
+      "score": 88
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "read_meta",
+      "lines": 31,
+      "params": 0,
+      "typed_params": 0,
       "has_return_type": true,
       "branch_points": 8,
       "has_docstring": true,
@@ -562,6 +650,17 @@
       "score": 93
     },
     {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_read_json_body",
+      "lines": 18,
+      "params": 0,
+      "typed_params": 0,
+      "has_return_type": true,
+      "branch_points": 7,
+      "has_docstring": true,
+      "score": 93
+    },
+    {
       "file": "src/lead_enrichment/agent.py",
       "name": "_extract_into",
       "lines": 34,
@@ -606,11 +705,22 @@
       "score": 96
     },
     {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_send_bytes",
+      "lines": 18,
+      "params": 5,
+      "typed_params": 5,
+      "has_return_type": true,
+      "branch_points": 2,
+      "has_docstring": true,
+      "score": 96
+    },
+    {
       "file": "src/lead_enrichment/agent.py",
       "name": "__init__",
-      "lines": 13,
-      "params": 3,
-      "typed_params": 3,
+      "lines": 15,
+      "params": 4,
+      "typed_params": 4,
       "has_return_type": true,
       "branch_points": 3,
       "has_docstring": true,
@@ -1495,6 +1605,160 @@
       "branch_points": 2,
       "has_docstring": true,
       "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "run_agent_job",
+      "lines": 6,
+      "params": 3,
+      "typed_params": 3,
+      "has_return_type": true,
+      "branch_points": 0,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "reports_to_csv",
+      "lines": 10,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 2,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "make_server",
+      "lines": 8,
+      "params": 3,
+      "typed_params": 3,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "main",
+      "lines": 23,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 3,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "emit",
+      "lines": 5,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "snapshot",
+      "lines": 19,
+      "params": 0,
+      "typed_params": 0,
+      "has_return_type": true,
+      "branch_points": 2,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "__init__",
+      "lines": 5,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 1,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "submit",
+      "lines": 13,
+      "params": 3,
+      "typed_params": 3,
+      "has_return_type": true,
+      "branch_points": 0,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "get",
+      "lines": 4,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 0,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_execute",
+      "lines": 22,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 2,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "log_message",
+      "lines": 3,
+      "params": 1,
+      "typed_params": 1,
+      "has_return_type": true,
+      "branch_points": 0,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "do_GET",
+      "lines": 19,
+      "params": 0,
+      "typed_params": 0,
+      "has_return_type": true,
+      "branch_points": 5,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "do_POST",
+      "lines": 21,
+      "params": 0,
+      "typed_params": 0,
+      "has_return_type": true,
+      "branch_points": 5,
+      "has_docstring": true,
+      "score": 100
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "name": "_send_json",
+      "lines": 3,
+      "params": 2,
+      "typed_params": 2,
+      "has_return_type": true,
+      "branch_points": 0,
+      "has_docstring": true,
+      "score": 100
     }
   ],
   "files": [
@@ -1509,12 +1773,12 @@
     },
     {
       "file": "src/lead_enrichment/agent.py",
-      "loc": 225,
+      "loc": 232,
       "functions": 18,
-      "avg_function_score": 89.9,
+      "avg_function_score": 89.4,
       "has_module_docstring": true,
       "lint_issues": 0,
-      "score": 89.9
+      "score": 89.6
     },
     {
       "file": "src/lead_enrichment/cli.py",
@@ -1536,7 +1800,7 @@
     },
     {
       "file": "src/lead_enrichment/crawler.py",
-      "loc": 139,
+      "loc": 143,
       "functions": 11,
       "avg_function_score": 93.0,
       "has_module_docstring": true,
@@ -1581,12 +1845,12 @@
     },
     {
       "file": "src/lead_enrichment/planner.py",
-      "loc": 279,
-      "functions": 13,
-      "avg_function_score": 90.7,
+      "loc": 291,
+      "functions": 15,
+      "avg_function_score": 89.9,
       "has_module_docstring": true,
       "lint_issues": 0,
-      "score": 84.4
+      "score": 83.9
     },
     {
       "file": "src/lead_enrichment/prompts.py",
@@ -1614,16 +1878,25 @@
       "has_module_docstring": true,
       "lint_issues": 0,
       "score": 100.0
+    },
+    {
+      "file": "src/lead_enrichment/web.py",
+      "loc": 369,
+      "functions": 22,
+      "avg_function_score": 95.3,
+      "has_module_docstring": true,
+      "lint_issues": 0,
+      "score": 82.2
     }
   ],
   "totals": {
-    "functions": 136,
-    "files": 13,
+    "functions": 160,
+    "files": 14,
     "avg_function_score": 94.7,
-    "avg_file_score": 91.1,
-    "test_coverage_percent": 97.5,
+    "avg_file_score": 90.4,
+    "test_coverage_percent": 96.1,
     "lint_issues": 0,
-    "projects_modularity_component": 100.0,
-    "project_score": 95.1
+    "projects_modularity_component": 80.0,
+    "project_score": 91.4
   }
 }
